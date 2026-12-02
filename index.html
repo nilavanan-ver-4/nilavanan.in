@@ -7,7 +7,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Nilavanan S A | Technology, Business &amp; Creative Work</title>
     <meta name="description" content="Explore Nilavanan S A's work and experience across software engineering, business, education, and creative projects." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23111827' stroke='%23818cf8' stroke-width='2'/%3E%3Cpath d='M7 21l6-6 4 4 8-9' fill='none' stroke='%2322d3ee' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="icon" type="image/jpeg" href="education.jpg" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;display=swap"
         rel="stylesheet" />
@@ -973,7 +973,7 @@
         <a class="header-connect" href="#contact">Let's connect <span aria-hidden="true">&#8599;</span></a>
         <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
     </header>
-    <main id="profile">
+<main id="profile">
       <div class="hero-shell">
         <div class="hero-toggle-wrap"><span class="explore-label">One perspective. Four disciplines.</span>
 <div aria-label="Explore a discipline" class="relative toggle-shell glass-card p-1.5 rounded-full flex bg-gradient-to-b from-white/10 to-black/80 border border-white/10 backdrop-blur-xl overflow-hidden" role="group">
@@ -1013,7 +1013,7 @@
             <div class="hero-portrait-stage">
 <!-- Portrait Image -->
 <div class="relative size-64 md:size-80 lg:size-[450px] rounded-full overflow-hidden rim-light border-2 border-primary/20 p-2">
-<img alt="Portrait of Nilavanan S A" class="w-full h-full object-cover rounded-full gradient-mask grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 cursor-zoom-in" fetchpriority="high" height="450" id="profile-image" src="education.jpg" width="450"/>
+<img alt="Portrait of Nilavanan S A" class="w-full h-full object-cover rounded-full gradient-mask grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 cursor-zoom-in" fetchpriority="high" height="450" id="profile-image" src="assets/profiles/education-v1.png" width="450"/>
 </div>
                 <!-- Floating Glassmorphism Cards -->
                 <div id="business-cards" class="hidden mobile-floating-cards">
@@ -1131,7 +1131,7 @@
 
 </div>
             <div class="portrait-caption"><strong>Nilavanan S A</strong><span>Portfolio / 2026</span></div>
-            <div class="scene-panel" aria-hidden="true"><canvas id="scene3d"></canvas><span class="scene-label">Ideas in motion</span></div>
+            <div class="scene-panel" aria-hidden="true"><canvas id="scene3d"></canvas><span class="scene-label"><span class="scene-status"></span>Ideas in motion<span class="scene-caption">A creative perspective</span></span></div>
             <p id="portrait-caption" class="sr-only">Always learning. Always building.</p>
           </div>
         </div>
@@ -2898,7 +2898,7 @@
             tl.add(new THREE.Mesh(new THREE.BoxGeometry(11.5, .02, .02), solid(.5)));
             const head = new THREE.Mesh(new THREE.BoxGeometry(.06, 1.2, .06), new THREE.MeshBasicMaterial({ color: coral })); tl.add(head);
             // particles
-            const PN = mobile ? 120 : 300, pp = new Float32Array(PN * 3), pd = [];
+            const PN = mobile ? 24 : 48, pp = new Float32Array(PN * 3), pd = [];
             for (let i = 0; i < PN; i++) pd.push({ a: Math.random() * 6.28, r: 4 + Math.random() * 8, y: (Math.random() - .5) * 12, s: .05 + Math.random() * .2 });
             const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
             const pts = new THREE.Points(pg, ptMat(.1, .9)); pts.frustumCulled = false; g.add(pts);
@@ -2948,10 +2948,10 @@
         applyTheme(); color.copy(target); hero.scale.setScalar(1);
 
         function resize() {
-            const width = scenePanel.clientWidth, height = scenePanel.clientHeight;
+            const width = scenePanel.clientWidth, height = scenePanel.clientHeight - 56;
             if (!width || !height) return;
             renderer.setSize(width, height, false);
-            camera.aspect = width / height; camera.fov = Math.max(60, THREE.MathUtils.radToDeg(2 * Math.atan(9 / (16 * camera.aspect)))); camera.updateProjectionMatrix();
+            camera.aspect = width / height; camera.fov = Math.max(78, THREE.MathUtils.radToDeg(2 * Math.atan(12 / (16 * camera.aspect)))); camera.updateProjectionMatrix();
             if (reduce) requestAnimationFrame(start);
         }
         new ResizeObserver(resize).observe(scenePanel); resize();
@@ -2989,7 +2989,7 @@
             camera.lookAt(sm.x * .6, -smoothScroll * 6 - sm.y * 1.2, camera.position.z - 14);
             hero.scale.setScalar(hero.scale.x + (1 - hero.scale.x) * .08);
             hero.position.set(Math.sin(smoothScroll * 6) * 3, -smoothScroll * 6, camera.position.z - 16);
-            hero.rotation.y = t * .1 * k + smoothScroll * 3 + sm.x * .6;
+            hero.rotation.y = Math.sin(t * .18) * .18 * k + sm.x * .2;
             hero.rotation.x = sm.y * .4 + Math.sin(t * .3) * .06 * k;
 
             if (anim[current]) anim[current](t, k);

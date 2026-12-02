@@ -66,33 +66,28 @@ body::before { height: 1100px; background: radial-gradient(ellipse at 50% 35%, r
   .scene-panel { position: relative; right: auto; bottom: auto; margin: 24px auto 0; width: 220px; height: 250px; }
 }
 
-/* Theme-colored artwork keeps the original transparent logo silhouette. */
-@property --logo-color {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #22c55e;
+/* Animate the actual image so the logo remains visible without CSS masks. */
+:root, html[data-theme='education'] {
+  --logo-tint: brightness(0) saturate(100%) invert(65%) sepia(72%) saturate(760%) hue-rotate(88deg);
 }
-.site-brand {
-  position: relative;
-  --logo-color: rgb(var(--primary-rgb));
-  transition: --logo-color 650ms ease;
+html[data-theme='business'] {
+  --logo-tint: brightness(0) saturate(100%) invert(77%) sepia(49%) saturate(1450%) hue-rotate(163deg);
 }
-@supports (mask-image: url('logo/logo1.png')) or (-webkit-mask-image: url('logo/logo1.png')) {
-  .site-brand .site-logo { opacity: 0; }
-  .site-brand::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(110deg, var(--logo-color) 0%, var(--logo-color) 36%, #fff 48%, var(--logo-color) 60%, var(--logo-color) 100%);
-    background-size: 280% 100%;
-    -webkit-mask: url('logo/logo1.png') center / contain no-repeat;
-    mask: url('logo/logo1.png') center / contain no-repeat;
-    animation: logo-theme-sheen 7s ease-in-out infinite;
-  }
+html[data-theme='tech'] {
+  --logo-tint: brightness(0) saturate(100%) invert(44%) sepia(85%) saturate(2300%) hue-rotate(334deg);
 }
-@keyframes logo-theme-sheen {
-  0%, 20% { background-position: 100% 50%; }
-  65%, 100% { background-position: 0% 50%; }
+html[data-theme='studio'] {
+  --logo-tint: brightness(0) saturate(100%) invert(79%) sepia(24%) saturate(950%) hue-rotate(321deg);
+}
+.site-brand .site-logo {
+  opacity: 1;
+  filter: var(--logo-tint);
+  animation: logo-theme-glow 4s ease-in-out infinite;
+}
+@keyframes logo-theme-glow {
+  0%, 100% { filter: var(--logo-tint) brightness(1) drop-shadow(0 0 2px rgb(var(--primary-rgb) / .12)); }
+  50% { filter: var(--logo-tint) brightness(1.25) drop-shadow(0 0 8px rgb(var(--primary-rgb) / .45)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .site-brand { transition: none; }
-  .site-brand::after { animation: none; background: var(--logo-color); }
+  .site-brand .site-logo { animation: none; filter: var(--logo-tint); }
 }

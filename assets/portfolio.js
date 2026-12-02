@@ -16,6 +16,20 @@
   const originalSwitch = window.switchToggle;
   function update(sector) {
     const data = sectors[sector] || sectors.education;
+    const portrait = document.getElementById('profile-image');
+    const profileImages = {
+      business: 'business.png',
+      tech: 'tech.png',
+      education: 'assets/profiles/education-v1.png',
+      studio: 'assets/profiles/studio-v1.png'
+    };
+    portrait.src = profileImages[sector] || profileImages.education;
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (favicon) {
+      favicon.type = 'image/png';
+      favicon.href = portrait.getAttribute('src');
+    }
+    portrait.alt = 'Nilavanan S A — ' + (sectors[sector] ? sector : 'education') + ' profile';
     // The final presentation stylesheet also supplies the illustration palette.
     document.documentElement.setAttribute('data-theme', sectors[sector] ? sector : 'education');
     document.getElementById('hero-eyebrow').textContent = data.eyebrow;
