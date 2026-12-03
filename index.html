@@ -4,7 +4,10 @@
 
 <head>
     <meta charset="utf-8" />
+    <script>try{if(localStorage.getItem("nv-theme")==="light"){var h=document.documentElement;h.setAttribute("data-mode","light");h.classList.remove("dark")}}catch(e){}</script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#000000" id="meta-theme-color" />
     <title>Nilavanan S A | Technology, Business &amp; Creative Work</title>
     <meta name="description" content="Explore Nilavanan S A's work and experience across software engineering, business, education, and creative projects." />
     <link rel="icon" type="image/jpeg" href="education.jpg" />
@@ -956,12 +959,123 @@
                 height: 18rem;
             }
         }
-    </style>
+    
+/* ===== Business divisions: 3D / parallax ===== */
+.dv{perspective:1400px}
+.dv-reveal{opacity:0;transform:translateY(60px) rotateX(14deg);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.dv-reveal.in{opacity:1;transform:none}
+.dv-tilt{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease;will-change:transform}
+.dv-tilt [data-z]{transform:translateZ(var(--z,30px))}
+.dv-card{position:relative;padding:2rem;border-radius:1.4rem;border:1px solid rgb(var(--primary-rgb)/.18);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));overflow:hidden;display:flex;flex-direction:column;gap:.9rem;min-height:21rem}
+.dv-card:hover{border-color:rgb(var(--primary-rgb)/.6);box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 40px rgb(var(--primary-rgb)/.2)}
+.dv-card .glare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgb(var(--primary-rgb)/.22),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.dv-card:hover .glare{opacity:1}
+.dv-tag{font-size:.65rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:rgb(var(--primary-rgb))}
+.dv-url{font-family:ui-monospace,monospace;font-size:.78rem;color:rgba(255,255,255,.55)}
+.dv-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem 1.1rem;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgb(var(--primary-rgb)/.45);color:#fff;background:rgb(var(--primary-rgb)/.12);transition:all .25s}
+.dv-btn:hover{background:rgb(var(--primary-rgb));color:#000;transform:translateY(-2px)}
+.dv-chip{padding:.3rem .7rem;border-radius:999px;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.8);background:rgba(255,255,255,.04)}
+.dv-orb{position:absolute;border-radius:50%;filter:blur(60px);background:rgb(var(--primary-rgb)/.18);pointer-events:none}
+.dv-cube-wrap{width:90px;height:90px;perspective:600px}
+.dv-cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:dvspin 14s linear infinite}
+.dv-cube i{position:absolute;inset:0;border:1px solid rgb(var(--primary-rgb)/.6);background:rgb(var(--primary-rgb)/.08);box-shadow:inset 0 0 20px rgb(var(--primary-rgb)/.25)}
+.dv-cube i:nth-child(1){transform:translateZ(45px)}.dv-cube i:nth-child(2){transform:rotateY(180deg) translateZ(45px)}
+.dv-cube i:nth-child(3){transform:rotateY(90deg) translateZ(45px)}.dv-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(45px)}
+.dv-cube i:nth-child(5){transform:rotateX(90deg) translateZ(45px)}.dv-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(45px)}
+@keyframes dvspin{to{transform:rotateX(360deg) rotateY(360deg)}}
+@keyframes dvfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.dv-float{animation:dvfloat 5s ease-in-out infinite}
+/* 3D laptop that opens on scroll */
+.lap-scene{height:380px;perspective:1300px;perspective-origin:50% -30%;display:flex;align-items:flex-end;justify-content:center}
+.lap{position:relative;width:340px;height:210px;transform-style:preserve-3d;transform:rotateX(-6deg) rotateY(var(--ry,-20deg))}
+.lap-base{position:absolute;left:0;bottom:0;width:340px;height:220px;transform-origin:bottom;transform:rotateX(90deg);border-radius:10px;background:linear-gradient(#2a2f33,#14171a);border:1px solid rgba(255,255,255,.14);box-shadow:0 0 50px rgb(var(--primary-rgb)/.25)}
+.lap-base::after{content:"";position:absolute;left:30%;right:30%;bottom:14px;height:50px;border-radius:6px;border:1px solid rgba(255,255,255,.12)}
+.lap-base::before{content:"";position:absolute;left:22px;right:22px;top:20px;height:90px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.1) 0 14px,transparent 14px 18px),#0b0d0f;opacity:.9}
+.lap-lid{position:absolute;left:0;bottom:0;width:340px;height:220px;transform-origin:bottom;transform:translateZ(-220px) rotateX(var(--lid,-88deg));transform-style:preserve-3d}
+.lap-screen{position:absolute;inset:0;border-radius:10px;border:6px solid #1b1f23;background:linear-gradient(135deg,#052e16,#052e16 30%,rgb(var(--primary-rgb)/.55));backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;box-shadow:0 0 40px rgb(var(--primary-rgb)/.35)}
+.lap-back{position:absolute;inset:0;border-radius:10px;background:#20252a;transform:rotateY(180deg);backface-visibility:hidden}
+.grade{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+@media (max-width:767px){.lap{width:260px}.lap-base,.lap-lid{width:260px}.lap-scene{height:300px}.dv-card{min-height:auto}}
+@media (prefers-reduced-motion:reduce){.dv-reveal{opacity:1;transform:none;transition:none}.dv-cube,.dv-float{animation:none}}
+
+/* ===== Theme toggle + light mode ===== */
+.theme-fab{position:fixed;left:1rem;bottom:1rem;z-index:90;width:3rem;height:3rem;border-radius:999px;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(20,20,20,.72);border:1px solid rgb(var(--primary-rgb)/.45);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 18px rgb(var(--primary-rgb)/.25);transition:transform .25s ease,box-shadow .25s ease}
+.theme-fab:hover{transform:translateY(-3px) scale(1.06)}
+.theme-fab:focus-visible{outline:2px solid rgb(var(--primary-rgb));outline-offset:3px}
+.theme-fab .material-symbols-outlined{position:absolute;font-size:1.4rem;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.theme-fab .i-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+html[data-mode="light"] .theme-fab .i-sun{opacity:1;transform:none}
+html[data-mode="light"] .theme-fab .i-moon{opacity:0;transform:rotate(90deg) scale(.4)}
+html[data-mode="light"] .theme-fab{color:#0f172a;background:rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(15,23,42,.15),0 0 0 1px rgba(15,23,42,.06)}
+.theme-anim,.theme-anim *{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease!important}
+html[data-mode="light"]{color-scheme:light;--primary-rgb:21 128 61}
+html[data-mode="light"][data-theme='business']{--primary-rgb:3 105 161}
+html[data-mode="light"][data-theme='tech']{--primary-rgb:185 28 28}
+html[data-mode="light"][data-theme='education']{--primary-rgb:21 128 61}
+html[data-mode="light"] body{background:#f5f8f8!important;color:#0f172a}
+html[data-mode="light"] .bg-background-dark{background:#f5f8f8}
+html[data-mode="light"] .text-white{color:#0f172a}
+html[data-mode="light"] .text-white\/80{color:rgba(15,23,42,.82)}
+html[data-mode="light"] .text-white\/70{color:rgba(15,23,42,.74)}
+html[data-mode="light"] .text-white\/65{color:rgba(15,23,42,.7)}
+html[data-mode="light"] .text-white\/60{color:rgba(15,23,42,.66)}
+html[data-mode="light"] .text-white\/50{color:rgba(15,23,42,.58)}
+html[data-mode="light"] .text-white\/40{color:rgba(15,23,42,.52)}
+html[data-mode="light"] .bg-black{background:#fff}
+html[data-mode="light"] .bg-black\/30{background:rgba(15,23,42,.025)}
+html[data-mode="light"] .bg-black\/40{background:rgba(15,23,42,.035)}
+html[data-mode="light"] .bg-black\/50{background:rgba(15,23,42,.045)}
+html[data-mode="light"] .bg-white\/5{background:rgba(15,23,42,.04)}
+html[data-mode="light"] .hover\:bg-white\/10:hover{background:rgba(15,23,42,.08)}
+html[data-mode="light"] .border-white\/5{border-color:rgba(15,23,42,.08)}
+html[data-mode="light"] .border-white\/10{border-color:rgba(15,23,42,.14)}
+html[data-mode="light"] .from-black{--tw-gradient-from:#f5f8f8!important;--tw-gradient-to:rgba(245,248,248,0)!important;--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)!important}
+html[data-mode="light"] .to-black\/80{--tw-gradient-to:rgba(245,248,248,.85)!important}
+html[data-mode="light"] .glass-card{background:rgba(255,255,255,.8);border-color:rgb(var(--primary-rgb)/.28);box-shadow:0 10px 30px rgba(15,23,42,.07)}
+html[data-mode="light"] .glow-text{text-shadow:none}
+html[data-mode="light"] .skills-card,html[data-mode="light"] .skills-group-card,html[data-mode="light"] .skill-node,html[data-mode="light"] .immersed-card,html[data-mode="light"] .certificate-card,html[data-mode="light"] .resume-card{background:#fff;border-color:rgba(15,23,42,.1);box-shadow:0 8px 24px rgba(15,23,42,.06)}
+html[data-mode="light"] .skills-wall{background:linear-gradient(180deg,#fff,#f1f5f4);border-color:rgba(15,23,42,.08);box-shadow:0 20px 40px rgba(15,23,42,.07)}
+html[data-mode="light"] .skill-node span,html[data-mode="light"] .immersed-card h4{color:#0f172a}
+html[data-mode="light"] .skill-node i{color:rgba(15,23,42,.8)}
+html[data-mode="light"] .skill-node:hover i{text-shadow:none}
+html[data-mode="light"] .immersed-card p{color:rgba(15,23,42,.72)}
+html[data-mode="light"] .skills-group-title{color:#b45309}
+html[data-mode="light"] .skills-list-item:hover{background:rgba(15,23,42,.05)}
+html[data-mode="light"] .section-title-icon{background:rgb(var(--primary-rgb)/.1);box-shadow:none}
+html[data-mode="light"] .partner-logo-wrap{border-color:rgba(15,23,42,.12);background:#fff}
+html[data-mode="light"] .toggle-shell{background:#fff!important;box-shadow:0 8px 24px rgba(15,23,42,.1)}
+html[data-mode="light"] .toggle-btn,html[data-mode="light"] .toggle-inactive{color:#0f172a}
+html[data-mode="light"] .toggle-inactive{background:rgba(15,23,42,.05);box-shadow:inset 0 0 0 1px rgba(15,23,42,.1)}
+html[data-mode="light"] .toggle-btn.toggle-active{color:#000}
+html[data-mode="light"] :is(h1,h2,h3,h4):not(.text-primary){color:#0f172a}
+html[data-mode="light"] input,html[data-mode="light"] textarea,html[data-mode="light"] select{background:#fff!important;color:#0f172a!important;border-color:rgba(15,23,42,.2)!important}
+html[data-mode="light"] ::placeholder{color:rgba(15,23,42,.45)!important}
+html[data-mode="light"] .site-header{background:rgba(245,248,248,.82)!important;border-color:rgba(15,23,42,.1)!important;backdrop-filter:blur(14px)}
+html[data-mode="light"] .site-nav a,html[data-mode="light"] .menu-toggle{color:#0f172a!important}
+html[data-mode="light"] .site-nav{background-color:transparent}
+html[data-mode="light"] .header-connect,html[data-mode="light"] .portfolio-btn:not(.primary){color:#0f172a!important;border-color:rgba(15,23,42,.25)!important;background:rgba(255,255,255,.7)!important}
+html[data-mode="light"] .eyebrow,html[data-mode="light"] .explore-label{color:rgb(var(--primary-rgb))!important}
+html[data-mode="light"] .hero-role,html[data-mode="light"] .detail-heading h2{color:#0f172a!important}
+html[data-mode="light"] .hero-description,html[data-mode="light"] .detail-heading p{color:rgba(15,23,42,.72)!important}
+html[data-mode="light"] .hero-specialties span{color:#0f172a!important;border-color:rgba(15,23,42,.18)!important;background:rgba(255,255,255,.7)!important}
+html[data-mode="light"] .dv-card{background:linear-gradient(160deg,#fff,#f1f5f4);border-color:rgb(var(--primary-rgb)/.25);box-shadow:0 12px 30px rgba(15,23,42,.08)}
+html[data-mode="light"] .dv-card:hover{box-shadow:0 30px 60px rgba(15,23,42,.18),0 0 30px rgb(var(--primary-rgb)/.18)}
+html[data-mode="light"] .dv-url{color:rgba(15,23,42,.6)}
+html[data-mode="light"] .dv-btn{color:#0f172a;background:rgb(var(--primary-rgb)/.1)}
+html[data-mode="light"] .dv-btn:hover{color:#fff}
+html[data-mode="light"] .dv-chip{color:rgba(15,23,42,.8);border-color:rgba(15,23,42,.16);background:rgba(15,23,42,.04)}
+html[data-mode="light"] .dv-cube i{background:rgb(var(--primary-rgb)/.12)}
+html[data-mode="light"] .grade{background:#fff;border-color:rgba(15,23,42,.12)}
+html[data-mode="light"] .lap-screen,html[data-mode="light"] .lap-screen *{color:#fff!important}
+html[data-mode="light"] .dv-orb{opacity:.55}
+@media (max-width:767px){html[data-mode="light"] body{background:#f5f8f8!important}.theme-fab{bottom:.8rem;left:.8rem}}
+</style>
     <link rel="stylesheet" href="studio/studio.css" />
 </head>
 
 <body class="bg-background-dark text-white font-display overflow-x-hidden">
     <a class="skip-link" href="#profile">Skip to content</a>
+    <button id="theme-toggle" class="theme-fab" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme"><span class="material-symbols-outlined i-moon" aria-hidden="true">dark_mode</span><span class="material-symbols-outlined i-sun" aria-hidden="true">light_mode</span></button>
     <header class="site-header">
         <a class="site-brand" href="#profile" aria-label="Nilavanan S A, home"><img class="site-logo" src="assets/logo/logo1.png" alt="Nilavanan.in" width="2181" height="715" /></a>
         <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
@@ -1523,6 +1637,86 @@
                             intelligence with relentless operational excellence.
                         </p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="divisions" class="business-only dv py-24 relative z-10 overflow-hidden border-t border-white/5">
+        <div class="dv-orb w-[500px] h-[500px] -left-40 top-20" data-speed="0.15"></div>
+        <div class="dv-orb w-[420px] h-[420px] -right-32 bottom-10" data-speed="-0.12"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="flex items-center justify-between gap-6 mb-14 flex-wrap">
+                <div>
+                    <div class="flex items-center gap-6 mb-4"><div class="h-px w-12 bg-primary"></div><h2 class="text-xs font-bold uppercase tracking-[0.6em] text-primary">Business Divisions</h2></div>
+                    <p class="text-3xl md:text-5xl font-black tracking-tight leading-tight max-w-2xl">Five ventures. One builder.</p>
+                </div>
+                <div class="dv-cube-wrap dv-float" data-speed="-0.2" aria-hidden="true"><div class="dv-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="dv-reveal"><article class="dv-card dv-tilt">
+<div class="glare"></div>
+<div class="flex items-center justify-between" data-z style="--z:40px"><span class="dv-tag">Education</span><span class="material-symbols-outlined text-primary text-4xl">school</span></div>
+<h3 class="text-2xl font-black tracking-tight" data-z style="--z:55px">Student Projects</h3>
+<p class="dv-url" data-z style="--z:30px">projects.nilavanan.in</p>
+<p class="text-white/65 text-sm leading-relaxed" data-z style="--z:25px">Final-year and mini projects for engineering and MBA students: source code, reports, PPTs and viva guidance.</p>
+<div class="flex flex-wrap gap-2" data-z style="--z:35px"><span class="dv-chip">Final year</span><span class="dv-chip">Mini projects</span><span class="dv-chip">Reports</span><span class="dv-chip">Viva prep</span></div>
+
+<div class="mt-auto pt-2" data-z style="--z:60px"><a class="dv-btn" href="https://projects.nilavanan.in" target="_blank" rel="noopener">Open Projects <span aria-hidden="true">&#8599;</span></a></div>
+</article></div>
+<div class="dv-reveal"><article class="dv-card dv-tilt">
+<div class="glare"></div>
+<div class="flex items-center justify-between" data-z style="--z:40px"><span class="dv-tag">Marketing</span><span class="material-symbols-outlined text-primary text-4xl">campaign</span></div>
+<h3 class="text-2xl font-black tracking-tight" data-z style="--z:55px">Ads &amp; Growth</h3>
+<p class="dv-url" data-z style="--z:30px">ads.nilavanan.in</p>
+<p class="text-white/65 text-sm leading-relaxed" data-z style="--z:25px">Performance campaigns that bring leads, not just clicks. Setup, creative, tracking and monthly optimisation.</p>
+<div class="flex flex-wrap gap-2" data-z style="--z:35px"><span class="dv-chip">Google Ads</span><span class="dv-chip">Meta Ads</span><span class="dv-chip">YouTube</span><span class="dv-chip">Landing pages</span></div>
+
+<div class="mt-auto pt-2" data-z style="--z:60px"><a class="dv-btn" href="https://ads.nilavanan.in" target="_blank" rel="noopener">Open Ads <span aria-hidden="true">&#8599;</span></a></div>
+</article></div>
+<div class="dv-reveal"><article class="dv-card dv-tilt">
+<div class="glare"></div>
+<div class="flex items-center justify-between" data-z style="--z:40px"><span class="dv-tag">Publishing</span><span class="material-symbols-outlined text-primary text-4xl">apps</span></div>
+<h3 class="text-2xl font-black tracking-tight" data-z style="--z:55px">NilaNXT App Publishing</h3>
+<p class="dv-url" data-z style="--z:30px">NilaNXT</p>
+<p class="text-white/65 text-sm leading-relaxed" data-z style="--z:25px">We publish and maintain your Android and Windows apps on every major store: listing, compliance, ASO and updates.</p>
+<div class="flex flex-wrap gap-2" data-z style="--z:35px"><span class="dv-chip">Play Store</span><span class="dv-chip">Samsung</span><span class="dv-chip">Amazon</span><span class="dv-chip">ASO</span></div>
+<div class="flex flex-wrap gap-2" data-z style="--z:50px"><a class="dv-btn" href="#" target="_blank" rel="noopener">Google Play</a><a class="dv-btn" href="#" target="_blank" rel="noopener">Samsung Galaxy Store</a><a class="dv-btn" href="#" target="_blank" rel="noopener">Amazon Appstore</a></div>
+<div class="mt-auto pt-2" data-z style="--z:60px"><a class="dv-btn" href="#contact" target="_blank" rel="noopener">Start publishing <span aria-hidden="true">&#8599;</span></a></div>
+</article></div>
+<div class="dv-reveal"><article class="dv-card dv-tilt">
+<div class="glare"></div>
+<div class="flex items-center justify-between" data-z style="--z:40px"><span class="dv-tag">Import &amp; Export</span><span class="material-symbols-outlined text-primary text-4xl">public</span></div>
+<h3 class="text-2xl font-black tracking-tight" data-z style="--z:55px">Teleportz Enterprises Pvt Ltd</h3>
+<p class="dv-url" data-z style="--z:30px">teleportz.com</p>
+<p class="text-white/65 text-sm leading-relaxed" data-z style="--z:25px">Cross-border sourcing, shipment tracking and trade documentation for B2B buyers and exporters.</p>
+<div class="flex flex-wrap gap-2" data-z style="--z:35px"><span class="dv-chip">Import</span><span class="dv-chip">Export</span><span class="dv-chip">Tracking</span><span class="dv-chip">B2B</span></div>
+
+<div class="mt-auto pt-2" data-z style="--z:60px"><a class="dv-btn" href="https://teleportz.com" target="_blank" rel="noopener">Visit Teleportz <span aria-hidden="true">&#8599;</span></a></div>
+</article></div>
+            </div>
+        </div>
+    </section>
+    <section id="laptops" class="business-only dv py-24 relative z-10 overflow-hidden bg-black border-t border-white/5">
+        <div class="dv-orb w-[600px] h-[600px] left-1/2 -translate-x-1/2 top-0" data-speed="0.1"></div>
+        <div class="container mx-auto px-6 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+                <div class="lap-scene" id="lap-scene" aria-label="3D laptop opening as you scroll">
+                    <div class="lap" id="lap"><div class="lap-base"></div>
+                        <div class="lap-lid"><div class="lap-screen"><span class="material-symbols-outlined text-primary text-5xl">laptop_mac</span><p class="font-black tracking-tight text-lg">Refurbished. Graded.</p><p class="text-[10px] tracking-[0.3em] uppercase text-white/70">Bulk ready</p></div><div class="lap-back"></div></div>
+                    </div>
+                </div>
+                <div class="space-y-6 dv-reveal">
+                    <div class="flex items-center gap-6"><div class="h-px w-12 bg-primary"></div><h2 class="text-xs font-bold uppercase tracking-[0.6em] text-primary">Refurbished Laptops</h2></div>
+                    <h3 class="text-3xl md:text-5xl font-black tracking-tight leading-tight">Bulk orders for schools, offices and resellers.</h3>
+                    <p class="text-white/65 leading-relaxed">Business-class laptops, tested, graded and delivered in lots. Tell us the quantity and spec; we quote within a day.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="grade"><span class="material-symbols-outlined text-primary">verified</span><div><p class="text-sm font-bold">Grade A</p><p class="text-[11px] text-white/50">Like new</p></div></div>
+                        <div class="grade"><span class="material-symbols-outlined text-primary">fact_check</span><div><p class="text-sm font-bold">Grade B</p><p class="text-[11px] text-white/50">Light wear</p></div></div>
+                        <div class="grade"><span class="material-symbols-outlined text-primary">savings</span><div><p class="text-sm font-bold">Grade C</p><p class="text-[11px] text-white/50">Best value</p></div></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2"><span class="dv-chip">10+ units</span><span class="dv-chip">50+ units</span><span class="dv-chip">100+ units</span><span class="dv-chip">GST invoice</span><span class="dv-chip">Pan-India shipping</span></div>
+                    <a class="dv-btn" href="#contact">Request bulk quote <span aria-hidden="true">&#8599;</span></a>
                 </div>
             </div>
         </div>
@@ -2323,8 +2517,8 @@
             if (sector === 'business') {
                 nav1.textContent = 'Profile';
                 nav1.setAttribute('href', '#profile');
-                nav2.textContent = 'Ecosystem';
-                nav2.setAttribute('href', '#ecosystem');
+                nav2.textContent = 'Divisions';
+                nav2.setAttribute('href', '#divisions');
                 nav3.textContent = 'Global Trade';
                 nav3.setAttribute('href', '#trade');
                 nav4.textContent = 'Contact';
@@ -2579,6 +2773,47 @@
     <link rel="stylesheet" href="assets/portfolio.css" />
     <link rel="stylesheet" href="assets/version3.css" />
     <script src="assets/portfolio.js"></script>
+
+<script>
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.dv-reveal').forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+  if(rm)return;
+  document.querySelectorAll('.dv-tilt').forEach(function(c){
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform='perspective(900px) rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*14)+'deg) translateY(-6px)';
+      c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});
+    c.addEventListener('mouseleave',function(){c.style.transform=''});
+  });
+  var px=document.querySelectorAll('[data-speed]'),lap=document.getElementById('lap'),sc=document.getElementById('lap-scene'),tick=false;
+  function frame(){tick=false;var vh=innerHeight;
+    px.forEach(function(el){var r=el.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+      el.style.translate='0 '+(((r.top+r.height/2)-vh/2)*parseFloat(el.dataset.speed))+'px'});
+    if(lap&&sc){var r=sc.getBoundingClientRect(),p=Math.min(1,Math.max(0,(vh*.9-r.top)/(vh*.6)));
+      lap.style.setProperty('--lid',(-88+p*96)+'deg');lap.style.setProperty('--ry',(-30+p*30)+'deg')}}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
+})();
+</script>
+
+<script>
+(function(){
+  var h=document.documentElement,b=document.getElementById('theme-toggle'),m=document.getElementById('meta-theme-color');
+  function apply(light,save){
+    if(light){h.setAttribute('data-mode','light');h.classList.remove('dark')}else{h.removeAttribute('data-mode');h.classList.add('dark')}
+    b.setAttribute('aria-pressed',light?'true':'false');
+    b.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+    if(m)m.setAttribute('content',light?'#f5f8f8':'#000000');
+    if(save){try{localStorage.setItem('nv-theme',light?'light':'dark')}catch(e){}}
+  }
+  apply(h.getAttribute('data-mode')==='light',false);
+  b.addEventListener('click',function(){
+    h.classList.add('theme-anim');
+    apply(h.getAttribute('data-mode')!=='light',true);
+    setTimeout(function(){h.classList.remove('theme-anim')},450);
+  });
+})();
+</script>
 </body>
 
 </html>
