@@ -91,3 +91,61 @@ html[data-theme='studio'] {
 @media (prefers-reduced-motion: reduce) {
   .site-brand .site-logo { animation: none; filter: var(--logo-tint); }
 }
+
+/* Light theme: keep the brand and navigation legible after this stylesheet loads. */
+html[data-mode='light'] body { background: #f5f8f8; color: #0f172a; }
+html[data-mode='light'] .site-header { background: rgb(255 255 255 / .92); border-bottom-color: rgb(15 23 42 / .12); }
+html[data-mode='light'] .site-brand .site-logo {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(42%) saturate(1160%) hue-rotate(175deg) brightness(88%) contrast(94%);
+  animation: none;
+}
+html[data-mode='light'] .site-nav a,
+html[data-mode='light'] .menu-toggle { color: #0f172a; }
+html[data-mode='light'] .hero-role,
+html[data-mode='light'] .hero-description,
+html[data-mode='light'] .hero-meta { color: #334155; }
+
+/* Light-mode accent palettes remain bright and readable for every sector. */
+html[data-mode='light'][data-theme='business'] { --primary-rgb: 2 132 199; --accent-rgb: 14 116 144; }
+html[data-mode='light'][data-theme='tech'] { --primary-rgb: 37 99 235; --accent-rgb: 79 70 229; }
+html[data-mode='light'][data-theme='studio'] { --primary-rgb: 147 51 234; --accent-rgb: 190 24 93; }
+html[data-mode='light'][data-theme='education'] { --primary-rgb: 22 163 74; --accent-rgb: 5 150 105; }
+html[data-mode='light'] .toggle-btn.toggle-active[data-sector='business'] {
+  background: linear-gradient(90deg, #38bdf8, #0284c7) !important; color: #082f49 !important;
+}
+html[data-mode='light'] .toggle-btn.toggle-active[data-sector='tech'] {
+  background: linear-gradient(90deg, #60a5fa, #4f46e5) !important; color: #fff !important;
+}
+html[data-mode='light'] .toggle-btn.toggle-active[data-sector='studio'] {
+  background: linear-gradient(90deg, #c084fc, #a21caf) !important; color: #fff !important;
+}
+html[data-mode='light'] .toggle-btn.toggle-active[data-sector='education'] {
+  background: linear-gradient(90deg, #4ade80, #16a34a) !important; color: #052e16 !important;
+}
+html[data-mode='light'] .toggle-shell { border-color: rgb(var(--primary-rgb) / .35); }
+
+/* Keep all four choices inside the viewport with comfortable touch targets. */
+@media (max-width: 767px) {
+  .hero-toggle-wrap { width: 100%; min-width: 0; }
+  .hero-toggle-wrap .toggle-shell {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 4px;
+    padding: 5px;
+  }
+  .hero-toggle-wrap .toggle-shell .toggle-btn {
+    width: 100% !important;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 2px !important;
+    font-size: clamp(9px, 2.5vw, 12px) !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+    justify-content: center;
+  }
+  .hero-toggle-wrap .toggle-btn .material-symbols-outlined { display: none; }
+}

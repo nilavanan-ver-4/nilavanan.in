@@ -2513,7 +2513,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            business@nilavanan.in
+                            <a href="mailto:business@nilavanan.in" class="hover:text-primary transition-colors">business@nilavanan.in</a>
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">language</span>
@@ -2531,7 +2531,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            tech@nilavanan.in
+                            <a href="mailto:tech@nilavanan.in" class="hover:text-primary transition-colors">tech@nilavanan.in</a>
                         </div>
                         <div class="flex items-start gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">location_on</span>
@@ -2545,11 +2545,17 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            nilavanan@zohomail.in
+                            <a href="mailto:nilavanan@zohomail.in" class="hover:text-primary transition-colors">nilavanan@zohomail.in</a>
                         </div>
                         <div class="flex items-start gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">location_on</span>
                             Tamil Nadu, India
+                        </div>
+                    </div>
+                    <div id="footer-contact-studio" class="hidden space-y-4">
+                        <div class="flex items-center gap-3 text-white/60 text-xs">
+                            <span class="material-symbols-outlined text-primary text-lg">mail</span>
+                            <a href="mailto:studio@nilavanan.in" class="hover:text-primary transition-colors">studio@nilavanan.in</a>
                         </div>
                     </div>
                 </div>
@@ -2661,6 +2667,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
             const footerContactBusiness = document.getElementById('footer-contact-business');
             const footerContactTech = document.getElementById('footer-contact-tech');
             const footerContactEducation = document.getElementById('footer-contact-education');
+            const footerContactStudio = document.getElementById('footer-contact-studio');
             const footerStatusBusiness = document.getElementById('footer-status-business');
             const footerStatusTech = document.getElementById('footer-status-tech');
             const footerStatusEducation = document.getElementById('footer-status-education');
@@ -2696,6 +2703,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
             if (footerContactBusiness) footerContactBusiness.classList.add('hidden');
             if (footerContactTech) footerContactTech.classList.add('hidden');
             if (footerContactEducation) footerContactEducation.classList.add('hidden');
+            if (footerContactStudio) footerContactStudio.classList.add('hidden');
             if (footerStatusBusiness) footerStatusBusiness.classList.add('hidden');
             if (footerStatusTech) footerStatusTech.classList.add('hidden');
             if (footerStatusEducation) footerStatusEducation.classList.add('hidden');
@@ -2837,6 +2845,10 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                 const glider = document.getElementById('toggle-glider');
                 if (glider) glider.style.transform = 'translateX(200%)';
                 document.getElementById('btn-education').className = idle;
+                const footerStudio = document.getElementById('footer-contact-studio');
+                const footerEducation = document.getElementById('footer-contact-education');
+                if (footerEducation) footerEducation.classList.add('hidden');
+                if (footerStudio) footerStudio.classList.remove('hidden');
                 hideIds.forEach((id) => { const e = document.getElementById(id); if (e) e.classList.add('hidden'); });
                 document.documentElement.setAttribute('data-theme', 'studio');
                 setNav(true);
