@@ -1,0 +1,24 @@
+# Nilavanan.in
+
+> Official portfolio of Nilavanan S A, an India-based backend, cloud and AI developer, computer science graduate, and MBA student at Annamalai University.
+
+Nilavanan S A works across backend software engineering, cloud systems, DevOps, artificial intelligence, generative AI, automation, robotics, business strategy and creative production.
+
+## Main sections
+
+- [Portfolio](https://nilavanan.in/): Profile, experience, education, certifications, resumes, business work and creative projects.
+- [Student projects](https://projects.nilavanan.in/): Engineering and MBA project support, source code, reports, presentations and viva guidance.
+- [Digital advertising](https://ads.nilavanan.in/): Google Ads, Meta Ads, YouTube campaigns and landing pages.
+- [Teleportz](https://www.teleportz.com/): Technology and business initiatives associated with Nilavanan S A.
+
+## Expertise
+
+- Backend development and APIs
+- Cloud infrastructure, CI/CD and DevOps
+- AI, generative AI and prompt engineering
+- Robotics, IoT and automation
+- Business strategy and digital operations
+
+## Contact
+
+Use the contact section on [Nilavanan.in](https://nilavanan.in/#contact) for current contact options.
