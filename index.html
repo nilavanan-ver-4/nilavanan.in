@@ -716,6 +716,11 @@
             box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
         }
 
+        .toggle-btn.toggle-active[data-sector='studio'] {
+            background: linear-gradient(90deg, rgb(192 132 252), rgb(126 34 206));
+            box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+        }
+
         .resume-card-content {
             position: relative;
             z-index: 1;
@@ -1174,10 +1179,6 @@ html[data-mode="light"] .dv-orb{opacity:.55}
 <span class="material-symbols-outlined text-sm md:text-base drop-shadow-md">domain</span>
                         Business
                     </button>
-<button class="toggle-btn relative z-10 w-[96px] sm:w-[110px] md:w-[128px] py-3 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-black uppercase tracking-[0.16em] transition-all duration-500" data-sector="education" id="btn-education" onclick="switchToggle('education')">
-<span class="material-symbols-outlined text-sm md:text-base">school</span>
-                        Education
-                    </button>
 <button class="toggle-btn relative z-10 w-[96px] sm:w-[110px] md:w-[128px] py-3 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-black uppercase tracking-[0.16em] transition-all duration-500" data-sector="tech" id="btn-tech" onclick="switchToggle('tech')">
 <span class="material-symbols-outlined text-sm md:text-base">memory</span>
                         Tech
@@ -1185,6 +1186,10 @@ html[data-mode="light"] .dv-orb{opacity:.55}
 <button class="toggle-btn toggle-inactive relative z-10 w-[96px] sm:w-[110px] md:w-[128px] py-3 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-black uppercase tracking-[0.16em] transition-all duration-500" data-sector="studio" id="btn-studio" onclick="switchToggle('studio')">
 <span class="material-symbols-outlined text-sm md:text-base">movie_filter</span>
                         Studio
+                    </button>
+<button class="toggle-btn toggle-inactive relative z-10 w-[96px] sm:w-[110px] md:w-[128px] py-3 flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-black uppercase tracking-[0.16em] transition-all duration-500" data-sector="education" id="btn-education" onclick="switchToggle('education')">
+<span class="material-symbols-outlined text-sm md:text-base">school</span>
+                        Education
                     </button>
 </div>
 </div>
@@ -2329,15 +2334,15 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                                 <span class="material-symbols-outlined text-primary text-xl">call</span>
                                 <span class="text-sm font-medium tracking-wide">+91 7090070987</span>
                             </a>
-                            <a href="mailto:nilavanan@teleportz.com"
+                            <a href="mailto:business@nilavanan.in"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">nilavanan@teleportz.com</span>
+                                <span class="text-sm font-medium tracking-wide">business@nilavanan.in</span>
                             </a>
-                            <a href="mailto:nilavanan.sa@yahoo.com"
+                            <a href="mailto:business@nilavanan.in"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">nilavanan.sa@yahoo.com</span>
+                                <span class="text-sm font-medium tracking-wide">business@nilavanan.in</span>
                             </a>
                             <a href="https://www.teleportz.com" target="_blank"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
@@ -2376,10 +2381,10 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                                 <span class="material-symbols-outlined text-primary text-xl">call</span>
                                 <span class="text-sm font-medium tracking-wide">+91 8903645897</span>
                             </a>
-                            <a href="mailto:nilavanan.sa@zohomail.in"
+                            <a href="mailto:tech@nilavanan.in"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">nilavanan.sa@zohomail.in</span>
+                                <span class="text-sm font-medium tracking-wide">tech@nilavanan.in</span>
                             </a>
                             <div class="flex items-start gap-3 text-white/80">
                                 <span class="material-symbols-outlined text-primary text-xl">location_on</span>
@@ -2413,10 +2418,10 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                                 <span class="material-symbols-outlined text-primary text-xl">call</span>
                                 <span class="text-sm font-medium tracking-wide">+91 9688635548</span>
                             </a>
-                            <a href="mailto:sanilavanan2003@gmail.com"
+                            <a href="mailto:nilavanan@zohomail.in"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">sanilavanan2003@gmail.com</span>
+                                <span class="text-sm font-medium tracking-wide">nilavanan@zohomail.in</span>
                             </a>
                             <div class="flex items-start gap-3 text-white/80">
                                 <span class="material-symbols-outlined text-primary text-xl">location_on</span>
@@ -2508,7 +2513,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            nilavanan.sa@yahoo.com
+                            business@nilavanan.in
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">language</span>
@@ -2526,7 +2531,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            nilavanan.sa@zohomail.in
+                            tech@nilavanan.in
                         </div>
                         <div class="flex items-start gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">location_on</span>
@@ -2540,7 +2545,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            sanilavanan2003@gmail.com
+                            nilavanan@zohomail.in
                         </div>
                         <div class="flex items-start gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">location_on</span>
@@ -2735,7 +2740,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
 
             document.documentElement.setAttribute('data-theme', 'education');
             updateNavbarForSector('education');
-            glider.style.transform = 'translateX(0)';
+            glider.style.transform = 'translateX(300%)';
             btnEducation.className = activeClasses;
             if (educationContent) educationContent.classList.remove('hidden');
             businessSections.forEach((section) => section.classList.add('hidden'));
@@ -2792,7 +2797,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
             }
         });
 
-        switchToggle('education');
+        switchToggle('business');
     </script>
     <!-- Sector illustration: contained in the portrait composition. -->
     <!-- ===== CREATIVE STUDIO (4th sector) ===== -->
@@ -2829,6 +2834,8 @@ html[data-mode="light"] .dv-orb{opacity:.55}
             const hc = document.getElementById('st-hero-cap'); if (hc) hc.classList.toggle('hidden', !isStudio);
             if (btn) btn.className = isStudio ? active : idle;
             if (isStudio) {
+                const glider = document.getElementById('toggle-glider');
+                if (glider) glider.style.transform = 'translateX(200%)';
                 document.getElementById('btn-education').className = idle;
                 hideIds.forEach((id) => { const e = document.getElementById(id); if (e) e.classList.add('hidden'); });
                 document.documentElement.setAttribute('data-theme', 'studio');
@@ -2837,14 +2844,14 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                     const stage = document.querySelector('.hero-portrait-stage');
                     if (stage) {
                         const cap = document.createElement('div'); cap.id = 'st-hero-cap'; cap.className = 'st-hero-cap';
-                        cap.innerHTML = '<div class="st-eyebrow">Creative Studio</div><p>Video, image, audio and motion work - AI-assisted, hand-finished.</p><a class="st-btn primary" href="#studio">Enter the studio</a>';
+                        cap.innerHTML = '<div class="st-eyebrow">Creative Studio</div><p>Video, image, audio and motion work - AI-assisted, hand-finished.</p><a class="st-btn primary" href="#studio">Enter the studio</a><a class="st-btn" href="mailto:studio@nilavanan.in">studio@nilavanan.in</a>';
                         stage.insertAdjacentElement('afterend', cap);
                     }
                 }
                 if (window.CreativeStudio) window.CreativeStudio.refresh();
             }
         };
-        window.switchToggle('education');
+        window.switchToggle('business');
     })();
     </script>
     <link rel="stylesheet" href="assets/portfolio.css" />
