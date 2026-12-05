@@ -9,8 +9,15 @@
   };
   const header = document.querySelector('.site-header');
   const menu = document.getElementById('menu-toggle');
-  function closeMenu() { header.classList.remove('menu-open'); menu.setAttribute('aria-expanded', 'false'); }
-  menu.addEventListener('click', () => { const open = header.classList.toggle('menu-open'); menu.setAttribute('aria-expanded', String(open)); });
+  function setMenuOpen(open) {
+    header.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    menu.querySelector('svg path').setAttribute('d', open ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16');
+  }
+  function closeMenu() { setMenuOpen(false); }
+  closeMenu();
+  menu.addEventListener('click', () => setMenuOpen(!header.classList.contains('menu-open')));
   header.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { closeMenu(); menu.focus(); } });
   const originalSwitch = window.switchToggle;
