@@ -4,6 +4,39 @@
 
 <head>
     <meta charset="utf-8" />
+    <!-- Google Tag Manager -->
+    <script>
+    (function(w,d,s,l,i){
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-TW3VT4F3');
+    </script>
+    <!-- End Google Tag Manager -->
+    <style>
+      html.page-loading body { overflow: hidden !important; }
+      html.page-loading body > :not(#page-loader) { visibility: hidden !important; }
+      #page-loader { display: none; }
+      html.page-loading #page-loader { display: grid; position: fixed; inset: 0; z-index: 2147483647; place-items: center; background: #080e17; color: #38bdf8; }
+      html[data-mode="light"].page-loading #page-loader { background: #f5f8f8; color: #0369a1; }
+      .page-loader-track { width: min(240px, 65vw); height: 6px; overflow: hidden; border-radius: 99px; background: #64748b33; }
+      .page-loader-track::after { content: ''; display: block; width: 40%; height: 100%; border-radius: inherit; background: currentColor; animation: page-loading-slide 1.2s ease-in-out infinite; }
+      @keyframes page-loading-slide { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+      @media (prefers-reduced-motion: reduce) { .page-loader-track::after { animation: none; width: 100%; opacity: .65; } }
+    </style>
+    <script>
+      (function () {
+        document.documentElement.classList.add('page-loading');
+        function finish() { document.documentElement.classList.remove('page-loading'); }
+        window.addEventListener('load', finish, { once: true });
+        window.addEventListener('pageshow', finish, { once: true });
+        setTimeout(finish, 8000);
+      })();
+    </script>
     <script>try{if(localStorage.getItem("nv-theme")==="light"){var h=document.documentElement;h.setAttribute("data-mode","light");h.classList.remove("dark")}}catch(e){}</script>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta name="color-scheme" content="dark light" />
@@ -1156,6 +1189,11 @@ html[data-mode="light"] .dv-orb{opacity:.55}
 </head>
 
 <body class="bg-background-dark text-white font-display overflow-x-hidden">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TW3VT4F3"
+        height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <div id="page-loader" role="status" aria-label="Loading website"><div class="page-loader-track" aria-hidden="true"></div></div>
     <a class="skip-link" href="#profile">Skip to content</a>
     <button id="theme-toggle" class="theme-fab" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle light / dark theme"><span class="material-symbols-outlined i-moon" aria-hidden="true">dark_mode</span><span class="material-symbols-outlined i-sun" aria-hidden="true">light_mode</span></button>
     <header class="site-header">
@@ -1167,7 +1205,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
             <a id="nav-link-4" href="#contact">Contact</a>
         </nav>
         <a class="header-connect" href="#contact">Let's connect <span aria-hidden="true">&#8599;</span></a>
-        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">Menu</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="site-navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false" style="display:block"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
     </header>
 <main id="profile">
       <div class="hero-shell">
@@ -2337,12 +2375,12 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                             <a href="mailto:business@nilavanan.in"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">business@nilavanan.in</span>
+                                <span class="text-sm font-medium tracking-wide">Refurbished laptops, Ads &amp; Growth, nilaNXT<br>business@nilavanan.in</span>
                             </a>
-                            <a href="mailto:business@nilavanan.in"
+                            <a href="mailto:nilavanan@teleportz.com"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
                                 <span class="material-symbols-outlined text-primary text-xl">mail</span>
-                                <span class="text-sm font-medium tracking-wide">business@nilavanan.in</span>
+                                <span class="text-sm font-medium tracking-wide">Import–Export &amp; Trade<br>nilavanan@teleportz.com</span>
                             </a>
                             <a href="https://www.teleportz.com" target="_blank"
                                 class="flex items-center gap-3 text-white/80 hover:text-primary transition-colors group">
@@ -2505,7 +2543,7 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                 </div>
 
                 <div class="space-y-4">
-                    <p class="text-xs font-black uppercase tracking-widest text-white mb-6">Contact Informations</p>
+                    <p class="text-xs font-black uppercase tracking-widest text-white mb-6">Contact Information</p>
                     <div id="footer-contact-business" class="hidden space-y-4">
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">call</span>
@@ -2513,15 +2551,19 @@ html[data-mode="light"] .dv-orb{opacity:.55}
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">mail</span>
-                            <a href="mailto:business@nilavanan.in" class="hover:text-primary transition-colors">business@nilavanan.in</a>
+                            <a href="mailto:business@nilavanan.in" class="footer-email-card"><span>Refurbished laptops · Ads &amp; Growth · nilaNXT</span><strong>business@nilavanan.in</strong><small>Send a business enquiry ↗</small></a>
+                        </div>
+                        <div class="flex items-center gap-3 text-white/60 text-xs">
+                            <span class="material-symbols-outlined text-primary text-lg">mail</span>
+                            <a href="mailto:nilavanan@teleportz.com" class="footer-email-card"><span>Import–Export &amp; Trade</span><strong>nilavanan@teleportz.com</strong><small>Discuss trade opportunities ↗</small></a>
                         </div>
                         <div class="flex items-center gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">language</span>
-                            www.teleportz.com
+                            <a href="https://www.teleportz.com" class="hover:text-primary">www.teleportz.com ↗</a>
                         </div>
                         <div class="flex items-start gap-3 text-white/60 text-xs">
                             <span class="material-symbols-outlined text-primary text-lg">location_on</span>
-                            Bangalore, Karnataka, India
+                            Chennai &amp; Bangalore, India
                         </div>
                     </div>
                     <div id="footer-contact-tech" class="hidden space-y-4">
